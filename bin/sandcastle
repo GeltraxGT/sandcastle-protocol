@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Sandcastle Protocol CLI (simulation only).
+
+Usage:
+    sandcastle demo            readable comparison of the three policies
+    sandcastle bench           run the benchmark, write bench/results.json
+    sandcastle sim <scenario>  run one named scenario
+    sandcastle --help          show this help
+
+Exit codes: 0 ok, 2 usage error, 1 runtime error (e.g. core absent).
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from sandcastle import sim  # noqa: E402
+
+USAGE = __doc__.strip()
+
+
+def _print_policies(policies):
+    print(
+        f"  {'policy':<22} {'availability':>12} {'downtime':>10} "
+        f"{'state lost':>12} {'final corr':>10} {'cost':>10}"
+    )
+    for policy in sim.POLICIES:
+        r = policies[policy]
+        print(
+            f"  {policy:<22} {r['availability']:>12.4f} "
+            f"{r['downtime_ticks']:>10.1f} {r['state_lost_items']:>12.1f} "
+            f"{r['final_corruption']:>10.1f} {r['total_cost']:>10.2f}"
+        )
+
+
+def _core_missing():
+    print(
+        "error: sandcastle core (sandcastle/core.py, Slice A) is not "
+        "present yet; this command needs the merged core. "
+        "No numbers were produced.",
+        file=sys.stderr,
+    )
+    return 1
+
+
+def cmd_demo():
+    if not sim.CORE_AVAILABLE:
+        return _core_missing()
+    print("Sandcastle Protocol demo (simulation only, not a real deployment)")
+    print("Services built to dissolve: a tide erases everything, the service")
+    print("is rebuilt from its recipe, and state is carried out beforehand")
+    print("within a carry budget. Averaged over "
+          f"{len(sim.DEFAULT_SEEDS)} seeds per scenario.\n")
+    for name in ("clean", "corrupting"):
+        description, _overrides = sim.SCENARIOS[name]
+        print(f"{name}: {description}")
+        _print_policies(sim.run_scenario(name))
+        print()
+    print("persistent     never dissolves; pays persistence cost, keeps")
+    print("               corruption until a repair, recovers slowly.")
+    print("sandcastle     dissolves each tide; rebuilds clean, carries")
+    print("               state out first (carried state can be poisoned).")
+    print("sandcastle_no_carry  dissolves and carries nothing: no poison,")
+    print("               but all state is lost at every tide.")
+    print("\nRun 'sandcastle bench' for all scenarios and the tide sweep;")
+    print("see SPEC.md for the model, cost rules, and honest limits.")
+    return 0
+
+
+def cmd_bench():
+    if not sim.CORE_AVAILABLE:
+        return _core_missing()
+    spec = importlib.util.spec_from_file_location(
+        "run_bench", ROOT / "bench" / "run_bench.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.main([])
+
+
+def cmd_sim(name):
+    if name not in sim.SCENARIOS:
+        print(
+            f"error: unknown scenario {name!r}; known: "
+            f"{', '.join(sorted(sim.SCENARIOS))}",
+            file=sys.stderr,
+        )
+        return 2
+    if not sim.CORE_AVAILABLE:
+        return _core_missing()
+    description, overrides = sim.SCENARIOS[name]
+    print(f"{name}: {description}")
+    print(f"overrides: {overrides} (averaged over {len(sim.DEFAULT_SEEDS)} seeds)")
+    _print_policies(sim.run_scenario(name))
+    return 0
+
+
+def main(argv):
+    if argv in (["--help"], ["-h"], ["help"]):
+        print(USAGE)
+        print("\nscenarios: " + ", ".join(sorted(sim.SCENARIOS)))
+        return 0
+    if argv == ["demo"]:
+        return cmd_demo()
+    if argv == ["bench"]:
+        return cmd_bench()
+    if len(argv) == 2 and argv[0] == "sim":
+        return cmd_sim(argv[1])
+    print(USAGE, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
