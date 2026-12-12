@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandcastle Protocol — simulation demo</title>
+<meta name="description" content="A labelled simulation of services built to dissolve: tide, carry-out, rebuild from recipe, versus a persistent castle accumulating corruption.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>Sandcastle Protocol</h1>
+  <p class="tagline">Services built to dissolve. The tide erases everything;
+  the castle is rebuilt from its recipe; state that must survive is carried
+  out first, within a carry budget.</p>
+  <p class="sim-label"><strong>Simulation.</strong> This page is a tick-model
+  simulation with chosen constants, running entirely in your browser. It is
+  not a real deployment, storage system, or network, and the numbers are
+  parameter-sensitive. The counters are computed live by a JavaScript mirror
+  of the model rules in <code>CONTRACT.md</code>.</p>
+</header>
+
+<main>
+  <section class="stage" aria-labelledby="stage-heading">
+    <h2 id="stage-heading" class="visually-hidden">Beach simulation</h2>
+
+    <div id="loading" class="loading" role="status">
+      <p>Loading simulation…</p>
+    </div>
+
+    <canvas id="scene" width="960" height="440" role="img"
+      aria-label="Beach scene: a persistent castle on the left accumulating corruption cracks that never wash off, and two sandcastles on the right. Before each tide, crates of carried state are moved to high ground; then the tide rises, washes the sandcastles away, and they are rebuilt from their recipe.">
+      Your browser does not support canvas. The policy counters below still
+      describe the simulation in words and numbers.
+    </canvas>
+
+    <p id="status-line" class="status-line" aria-live="polite">
+      Status: loading.
+    </p>
+
+    <div class="controls" aria-label="Simulation controls">
+      <div class="control">
+        <label for="tide-period">Tide period
+          <output id="tide-period-value" for="tide-period">200 ticks</output>
+        </label>
+        <input type="range" id="tide-period" min="50" max="400" step="10" value="200">
+        <p class="hint">Ticks between tides. Shorter means more rebuild downtime.</p>
+      </div>
+
+      <div class="control">
+        <label for="corruption-rate">Corruption rate
+          <output id="corruption-rate-value" for="corruption-rate">0.020 / tick</output>
+        </label>
+        <input type="range" id="corruption-rate" min="0" max="0.1" step="0.005" value="0.02">
+        <p class="hint">Probability per tick that a corruption unit lands.</p>
+      </div>
+
+      <div class="control">
+        <label for="carry-capacity">Carry capacity
+          <output id="carry-capacity-value" for="carry-capacity">120 items</output>
+        </label>
+        <input type="range" id="carry-capacity" min="0" max="200" step="10" value="120">
+        <p class="hint">State items carried out per tide, of 100 that want to survive.</p>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="pause-play" aria-label="Pause the simulation">Pause</button>
+        <button type="button" id="step">Step 10 ticks</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="hint controls-note">Changing a slider restarts the simulation
+      (same seed) so the three policies stay comparable. All controls are
+      keyboard operable: Tab to reach them, arrow keys on sliders, Enter or
+      Space on buttons.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="counters-heading">
+    <h2 id="counters-heading">Policy counters (live, simulated)</h2>
+    <p class="hint">All three policies face the identical corruption and
+    failure trace (seed 42). Tick <span id="tick-count">0</span>.</p>
+
+    <div class="cards">
+      <article class="card" id="card-persistent">
+        <h3>Persistent castle</h3>
+        <p class="card-status" id="status-persistent">Status: up</p>
+        <dl>
+          <div><dt>Availability</dt><dd id="availability-persistent">—</dd></div>
+          <div><dt>Served / offered</dt><dd id="served-persistent">—</dd></div>
+          <div><dt>State lost (items)</dt><dd id="state-lost-persistent">0</dd></div>
+          <div><dt>Total cost (credits)</dt><dd id="cost-persistent">0.0</dd></div>
+          <div><dt>Corruption units</dt><dd id="corruption-persistent">0</dd></div>
+          <div><dt>Downtime (ticks)</dt><dd id="downtime-persistent">0</dd></div>
+        </dl>
+        <p class="hint">Never dissolves. Pays persistence cost every tick;
+        corruption only halves at a repair every 500 ticks (generous to this
+        baseline: repair has no downtime). Cracks never wash off.</p>
+      </article>
+
+      <article class="card" id="card-sandcastle">
+        <h3>Sandcastle, with carry-out</h3>
+        <p class="card-status" id="status-sandcastle">Status: up</p>
+        <dl>
+          <div><dt>Availability</dt><dd id="availability-sandcastle">—</dd></div>
+          <div><dt>Served / offered</dt><dd id="served-sandcastle">—</dd></div>
+          <div><dt>State lost (items)</dt><dd id="state-lost-sandcastle">0</dd></div>
+          <div><dt>Total cost (credits)</dt><dd id="cost-sandcastle">0.0</dd></div>
+          <div><dt>Corruption units</dt><dd id="corruption-sandcastle">0</dd></div>
+          <div><dt>Downtime (ticks)</dt><dd id="downtime-sandcastle">0</dd></div>
+        </dl>
+        <p class="hint">Dissolves each tide, rebuilds from recipe in 8 ticks.
+        Carried state can reintroduce some corruption (poisoned carry).</p>
+      </article>
+
+      <article class="card" id="card-sandcastle-no-carry">
+        <h3>Sandcastle, no carry</h3>
+        <p class="card-status" id="status-sandcastle-no-carry">Status: up</p>
+        <dl>
+          <div><dt>Availability</dt><dd id="availability-sandcastle-no-carry">—</dd></div>
+          <div><dt>Served / offered</dt><dd id="served-sandcastle-no-carry">—</dd></div>
+          <div><dt>State lost (items)</dt><dd id="state-lost-sandcastle-no-carry">0</dd></div>
+          <div><dt>Total cost (credits)</dt><dd id="cost-sandcastle-no-carry">0.0</dd></div>
+          <div><dt>Corruption units</dt><dd id="corruption-sandcastle-no-carry">0</dd></div>
+          <div><dt>Downtime (ticks)</dt><dd id="downtime-sandcastle-no-carry">0</dd></div>
+        </dl>
+        <p class="hint">Carries nothing: no poisoned carry, but all 100 state
+        items are lost at every tide and regenerate over 50 ticks.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-heading" class="limits">
+    <h2 id="limits-heading">Honest limits</h2>
+    <ul>
+      <li>Simulation only: a tick model with chosen constants; results are
+      parameter-sensitive. Try corruption rate 0 — the persistent castle
+      should win, because rebuild downtime is then pure loss.</li>
+      <li>Repair is generous to the persistent baseline (halves corruption,
+      no downtime).</li>
+      <li>Carry assumes state is enumerable and exportable inside the
+      20-tick carry window; poisoned carry is modelled crudely.</li>
+      <li>A crash outside the carry window loses uncarried state — the
+      honest risk of dissolving.</li>
+      <li>No real deployment, storage, or network is involved.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Sandcastle Protocol — crazy slate 5. Simulation demo; zero external
+  resources, everything on this page is local.</p>
+</footer>
+
+<noscript>
+  <p class="noscript">JavaScript is disabled, so the simulation cannot run.
+  The model rules are described in CONTRACT.md in the repository.</p>
+</noscript>
+
+<script src="sandcastle.js"></script>
+</body>
+</html>

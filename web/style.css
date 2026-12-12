@@ -1,0 +1,177 @@
+/* Sandcastle Protocol demo. Zero external resources: system fonts only. */
+
+:root {
+  --ink: #22303a;
+  --muted: #55636c;
+  --paper: #fdf8ec;
+  --card: #fffdf6;
+  --line: #d9c9a3;
+  --sea: #1d6f7a;
+  --sand: #e8cf9a;
+  --accent: #9a5b13;
+  --focus: #0b5cad;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1020px;
+  padding: 1.25rem 1rem 2.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+h1 { margin: 0 0 0.25rem; font-size: 2rem; letter-spacing: -0.01em; }
+h2 { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; }
+h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+
+.tagline { margin: 0 0 0.75rem; color: var(--muted); max-width: 65ch; }
+
+.sim-label {
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  background: #fff6dd;
+  max-width: 75ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.stage { position: relative; margin-top: 1rem; }
+
+.loading {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+.loading[hidden] { display: none; }
+
+canvas#scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #bfe3ea;
+}
+
+.status-line {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.control output { font-variant-numeric: tabular-nums; color: var(--sea); }
+.control input[type="range"] { width: 100%; margin: 0.4rem 0 0.2rem; }
+
+.hint { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: start; }
+.buttons button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--sea);
+  border-radius: 999px;
+  background: var(--sea);
+  color: #ffffff;
+  cursor: pointer;
+}
+.buttons button#step,
+.buttons button#reset {
+  background: transparent;
+  color: var(--sea);
+}
+.buttons button:hover { filter: brightness(1.08); }
+
+.controls-note { grid-column: 1 / -1; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--sand);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.9rem 1rem 1rem;
+}
+#card-persistent { border-top-color: #8a8f94; }
+#card-sandcastle { border-top-color: var(--sea); }
+#card-sandcastle-no-carry { border-top-color: var(--accent); }
+
+.card-status { margin: 0 0 0.6rem; font-weight: 600; }
+
+.card dl { margin: 0; }
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px dotted var(--line);
+}
+.card dt { color: var(--muted); }
+.card dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.limits ul { margin: 0.25rem 0 0; padding-left: 1.2rem; max-width: 75ch; }
+.limits li { margin: 0.3rem 0; }
+
+footer { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+.noscript {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+/* Reduced motion: no CSS animation or transition at all. The JS also
+   checks prefers-reduced-motion and does not auto-play the simulation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
