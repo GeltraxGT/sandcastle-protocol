@@ -1,0 +1,773 @@
+{
+  "generated_by": "bench/run_bench.py against sandcastle/core.py (simulation; scenarios averaged over seeds [42, 43, 44, 45, 46])",
+  "scenarios": {
+    "clean": {
+      "persistent": {
+        "policy": "persistent",
+        "ticks": 2000,
+        "served": 19815.900000000052,
+        "offered": 20000.0,
+        "availability": 0.9907950000000026,
+        "downtime_ticks": 3.4,
+        "tides": 0.0,
+        "rebuilds": 0.0,
+        "crashes": 0.8,
+        "mean_recovery_ticks": 2.5,
+        "state_lost_items": 0.0,
+        "final_corruption": 1.2,
+        "peak_corruption": 2.2,
+        "total_cost": 339.9999999999965,
+        "cost_breakdown": {
+          "rebuild": 0.0,
+          "carry": 0.0,
+          "persistence": 99.99999999999646,
+          "repair": 240.0
+        }
+      },
+      "sandcastle": {
+        "policy": "sandcastle",
+        "ticks": 2000,
+        "served": 18973.720000000012,
+        "offered": 20000.0,
+        "availability": 0.9486860000000006,
+        "downtime_ticks": 78.4,
+        "tides": 9.0,
+        "rebuilds": 9.8,
+        "crashes": 0.8,
+        "mean_recovery_ticks": 4.8,
+        "state_lost_items": 80.0,
+        "final_corruption": 0.2,
+        "peak_corruption": 1.6,
+        "total_cost": 580.0,
+        "cost_breakdown": {
+          "rebuild": 490.0,
+          "carry": 90.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      },
+      "sandcastle_no_carry": {
+        "policy": "sandcastle_no_carry",
+        "ticks": 2000,
+        "served": 16728.119999999944,
+        "offered": 20000.0,
+        "availability": 0.8364059999999973,
+        "downtime_ticks": 78.4,
+        "tides": 9.0,
+        "rebuilds": 9.8,
+        "crashes": 0.8,
+        "mean_recovery_ticks": 4.8,
+        "state_lost_items": 980.0,
+        "final_corruption": 0.2,
+        "peak_corruption": 1.6,
+        "total_cost": 490.0,
+        "cost_breakdown": {
+          "rebuild": 490.0,
+          "carry": 0.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      }
+    },
+    "corrupting": {
+      "persistent": {
+        "policy": "persistent",
+        "ticks": 2000,
+        "served": 9976.78,
+        "offered": 20000.0,
+        "availability": 0.498839,
+        "downtime_ticks": 179.4,
+        "tides": 0.0,
+        "rebuilds": 0.0,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 39.425,
+        "state_lost_items": 0.0,
+        "final_corruption": 139.8,
+        "peak_corruption": 139.8,
+        "total_cost": 323.9999999999965,
+        "cost_breakdown": {
+          "rebuild": 0.0,
+          "carry": 0.0,
+          "persistence": 99.99999999999646,
+          "repair": 224.0
+        }
+      },
+      "sandcastle": {
+        "policy": "sandcastle",
+        "ticks": 2000,
+        "served": 14579.99999999999,
+        "offered": 20000.0,
+        "availability": 0.7289999999999995,
+        "downtime_ticks": 105.6,
+        "tides": 8.8,
+        "rebuilds": 13.2,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 420.0,
+        "final_corruption": 29.8,
+        "peak_corruption": 44.0,
+        "total_cost": 750.0,
+        "cost_breakdown": {
+          "rebuild": 660.0,
+          "carry": 90.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      },
+      "sandcastle_no_carry": {
+        "policy": "sandcastle_no_carry",
+        "ticks": 2000,
+        "served": 13365.479999999976,
+        "offered": 20000.0,
+        "availability": 0.6682739999999987,
+        "downtime_ticks": 105.6,
+        "tides": 8.8,
+        "rebuilds": 13.2,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 1320.0,
+        "final_corruption": 25.8,
+        "peak_corruption": 36.6,
+        "total_cost": 660.0,
+        "cost_breakdown": {
+          "rebuild": 660.0,
+          "carry": 0.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      }
+    },
+    "failure_prone": {
+      "persistent": {
+        "policy": "persistent",
+        "ticks": 2000,
+        "served": 15873.780000000057,
+        "offered": 20000.0,
+        "availability": 0.7936890000000029,
+        "downtime_ticks": 251.0,
+        "tides": 0.0,
+        "rebuilds": 0.0,
+        "crashes": 31.6,
+        "mean_recovery_ticks": 7.956663017697501,
+        "state_lost_items": 0.0,
+        "final_corruption": 15.2,
+        "peak_corruption": 17.2,
+        "total_cost": 307.9999999999965,
+        "cost_breakdown": {
+          "rebuild": 0.0,
+          "carry": 0.0,
+          "persistence": 99.99999999999646,
+          "repair": 208.0
+        }
+      },
+      "sandcastle": {
+        "policy": "sandcastle",
+        "ticks": 2000,
+        "served": 11215.679999999924,
+        "offered": 20000.0,
+        "availability": 0.5607839999999962,
+        "downtime_ticks": 315.2,
+        "tides": 7.8,
+        "rebuilds": 39.4,
+        "crashes": 31.6,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 2940.0,
+        "final_corruption": 0.6,
+        "peak_corruption": 4.2,
+        "total_cost": 2070.0,
+        "cost_breakdown": {
+          "rebuild": 1970.0,
+          "carry": 100.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      },
+      "sandcastle_no_carry": {
+        "policy": "sandcastle_no_carry",
+        "ticks": 2000,
+        "served": 9689.43999999996,
+        "offered": 20000.0,
+        "availability": 0.484471999999998,
+        "downtime_ticks": 315.2,
+        "tides": 7.8,
+        "rebuilds": 39.4,
+        "crashes": 31.6,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 3940.0,
+        "final_corruption": 0.6,
+        "peak_corruption": 4.2,
+        "total_cost": 1970.0,
+        "cost_breakdown": {
+          "rebuild": 1970.0,
+          "carry": 0.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      }
+    },
+    "state_heavy": {
+      "persistent": {
+        "policy": "persistent",
+        "ticks": 2000,
+        "served": 17774.179999999993,
+        "offered": 20000.0,
+        "availability": 0.8887089999999997,
+        "downtime_ticks": 37.2,
+        "tides": 0.0,
+        "rebuilds": 0.0,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.475,
+        "state_lost_items": 0.0,
+        "final_corruption": 16.8,
+        "peak_corruption": 18.2,
+        "total_cost": 339.9999999999965,
+        "cost_breakdown": {
+          "rebuild": 0.0,
+          "carry": 0.0,
+          "persistence": 99.99999999999646,
+          "repair": 240.0
+        }
+      },
+      "sandcastle": {
+        "policy": "sandcastle",
+        "ticks": 2000,
+        "served": 15950.119999999912,
+        "offered": 20000.0,
+        "availability": 0.7975059999999955,
+        "downtime_ticks": 105.6,
+        "tides": 8.8,
+        "rebuilds": 13.2,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 6840.0,
+        "final_corruption": 2.4,
+        "peak_corruption": 6.2,
+        "total_cost": 768.0,
+        "cost_breakdown": {
+          "rebuild": 660.0,
+          "carry": 108.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      },
+      "sandcastle_no_carry": {
+        "policy": "sandcastle_no_carry",
+        "ticks": 2000,
+        "served": 15496.119999999908,
+        "offered": 20000.0,
+        "availability": 0.7748059999999954,
+        "downtime_ticks": 105.6,
+        "tides": 8.8,
+        "rebuilds": 13.2,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 7920.0,
+        "final_corruption": 2.4,
+        "peak_corruption": 6.2,
+        "total_cost": 660.0,
+        "cost_breakdown": {
+          "rebuild": 660.0,
+          "carry": 0.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      }
+    },
+    "frequent_tide": {
+      "persistent": {
+        "policy": "persistent",
+        "ticks": 2000,
+        "served": 17774.179999999993,
+        "offered": 20000.0,
+        "availability": 0.8887089999999997,
+        "downtime_ticks": 37.2,
+        "tides": 0.0,
+        "rebuilds": 0.0,
+        "crashes": 4.4,
+        "mean_recovery_ticks": 8.475,
+        "state_lost_items": 0.0,
+        "final_corruption": 16.8,
+        "peak_corruption": 18.2,
+        "total_cost": 339.9999999999965,
+        "cost_breakdown": {
+          "rebuild": 0.0,
+          "carry": 0.0,
+          "persistence": 99.99999999999646,
+          "repair": 240.0
+        }
+      },
+      "sandcastle": {
+        "policy": "sandcastle",
+        "ticks": 2000,
+        "served": 16142.039999999883,
+        "offered": 20000.0,
+        "availability": 0.8071019999999942,
+        "downtime_ticks": 336.0,
+        "tides": 38.6,
+        "rebuilds": 42.0,
+        "crashes": 3.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 180.0,
+        "final_corruption": 0.6,
+        "peak_corruption": 2.6,
+        "total_cost": 2502.0,
+        "cost_breakdown": {
+          "rebuild": 2100.0,
+          "carry": 402.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      },
+      "sandcastle_no_carry": {
+        "policy": "sandcastle_no_carry",
+        "ticks": 2000,
+        "served": 6859.879999999996,
+        "offered": 20000.0,
+        "availability": 0.34299399999999974,
+        "downtime_ticks": 336.0,
+        "tides": 38.6,
+        "rebuilds": 42.0,
+        "crashes": 3.4,
+        "mean_recovery_ticks": 8.0,
+        "state_lost_items": 4200.0,
+        "final_corruption": 0.6,
+        "peak_corruption": 2.6,
+        "total_cost": 2100.0,
+        "cost_breakdown": {
+          "rebuild": 2100.0,
+          "carry": 0.0,
+          "persistence": 0.0,
+          "repair": 0.0
+        }
+      }
+    }
+  },
+  "tide_sweep": [
+    {
+      "tide_period": 25,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 13511.739999999952,
+          "offered": 20000.0,
+          "availability": 0.6755869999999976,
+          "downtime_ticks": 646.4,
+          "tides": 78.2,
+          "rebuilds": 80.8,
+          "crashes": 2.6,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 0.0,
+          "final_corruption": 0.4,
+          "peak_corruption": 2.4,
+          "total_cost": 4848.0,
+          "cost_breakdown": {
+            "rebuild": 4040.0,
+            "carry": 808.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 2336.8400000000006,
+          "offered": 20000.0,
+          "availability": 0.11684200000000003,
+          "downtime_ticks": 646.4,
+          "tides": 78.2,
+          "rebuilds": 80.8,
+          "crashes": 2.6,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 8080.0,
+          "final_corruption": 0.4,
+          "peak_corruption": 2.4,
+          "total_cost": 4040.0,
+          "cost_breakdown": {
+            "rebuild": 4040.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tide_period": 50,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 16142.039999999883,
+          "offered": 20000.0,
+          "availability": 0.8071019999999942,
+          "downtime_ticks": 336.0,
+          "tides": 38.6,
+          "rebuilds": 42.0,
+          "crashes": 3.4,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 180.0,
+          "final_corruption": 0.6,
+          "peak_corruption": 2.6,
+          "total_cost": 2502.0,
+          "cost_breakdown": {
+            "rebuild": 2100.0,
+            "carry": 402.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 6859.879999999996,
+          "offered": 20000.0,
+          "availability": 0.34299399999999974,
+          "downtime_ticks": 336.0,
+          "tides": 38.6,
+          "rebuilds": 42.0,
+          "crashes": 3.4,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 4200.0,
+          "final_corruption": 0.6,
+          "peak_corruption": 2.6,
+          "total_cost": 2100.0,
+          "cost_breakdown": {
+            "rebuild": 2100.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tide_period": 100,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 17312.059999999827,
+          "offered": 20000.0,
+          "availability": 0.8656029999999912,
+          "downtime_ticks": 179.2,
+          "tides": 18.6,
+          "rebuilds": 22.4,
+          "crashes": 3.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 280.0,
+          "final_corruption": 1.2,
+          "peak_corruption": 4.6,
+          "total_cost": 1316.0,
+          "cost_breakdown": {
+            "rebuild": 1120.0,
+            "carry": 196.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 12736.079999999927,
+          "offered": 20000.0,
+          "availability": 0.6368039999999964,
+          "downtime_ticks": 179.2,
+          "tides": 18.6,
+          "rebuilds": 22.4,
+          "crashes": 3.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 2240.0,
+          "final_corruption": 1.2,
+          "peak_corruption": 4.2,
+          "total_cost": 1120.0,
+          "cost_breakdown": {
+            "rebuild": 1120.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tide_period": 200,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 17577.91999999983,
+          "offered": 20000.0,
+          "availability": 0.8788959999999916,
+          "downtime_ticks": 105.6,
+          "tides": 8.8,
+          "rebuilds": 13.2,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 420.0,
+          "final_corruption": 3.0,
+          "peak_corruption": 6.6,
+          "total_cost": 750.0,
+          "cost_breakdown": {
+            "rebuild": 660.0,
+            "carry": 90.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 15496.119999999908,
+          "offered": 20000.0,
+          "availability": 0.7748059999999954,
+          "downtime_ticks": 105.6,
+          "tides": 8.8,
+          "rebuilds": 13.2,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 1320.0,
+          "final_corruption": 2.4,
+          "peak_corruption": 6.2,
+          "total_cost": 660.0,
+          "cost_breakdown": {
+            "rebuild": 660.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tide_period": 400,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 17636.07999999998,
+          "offered": 20000.0,
+          "availability": 0.8818039999999989,
+          "downtime_ticks": 68.8,
+          "tides": 3.8,
+          "rebuilds": 8.6,
+          "crashes": 4.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 460.0,
+          "final_corruption": 4.6,
+          "peak_corruption": 9.2,
+          "total_cost": 470.0,
+          "cost_breakdown": {
+            "rebuild": 430.0,
+            "carry": 40.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 16744.439999999915,
+          "offered": 20000.0,
+          "availability": 0.8372219999999958,
+          "downtime_ticks": 68.8,
+          "tides": 3.8,
+          "rebuilds": 8.6,
+          "crashes": 4.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 860.0,
+          "final_corruption": 3.8,
+          "peak_corruption": 8.2,
+          "total_cost": 430.0,
+          "cost_breakdown": {
+            "rebuild": 430.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    },
+    {
+      "tide_period": 800,
+      "policies": {
+        "persistent": {
+          "policy": "persistent",
+          "ticks": 2000,
+          "served": 17774.179999999993,
+          "offered": 20000.0,
+          "availability": 0.8887089999999997,
+          "downtime_ticks": 37.2,
+          "tides": 0.0,
+          "rebuilds": 0.0,
+          "crashes": 4.4,
+          "mean_recovery_ticks": 8.475,
+          "state_lost_items": 0.0,
+          "final_corruption": 16.8,
+          "peak_corruption": 18.2,
+          "total_cost": 339.9999999999965,
+          "cost_breakdown": {
+            "rebuild": 0.0,
+            "carry": 0.0,
+            "persistence": 99.99999999999646,
+            "repair": 240.0
+          }
+        },
+        "sandcastle": {
+          "policy": "sandcastle",
+          "ticks": 2000,
+          "served": 17577.439999999893,
+          "offered": 20000.0,
+          "availability": 0.8788719999999947,
+          "downtime_ticks": 52.8,
+          "tides": 1.8,
+          "rebuilds": 6.6,
+          "crashes": 4.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 460.0,
+          "final_corruption": 4.8,
+          "peak_corruption": 11.6,
+          "total_cost": 350.0,
+          "cost_breakdown": {
+            "rebuild": 330.0,
+            "carry": 20.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        },
+        "sandcastle_no_carry": {
+          "policy": "sandcastle_no_carry",
+          "ticks": 2000,
+          "served": 17202.0799999999,
+          "offered": 20000.0,
+          "availability": 0.8601039999999951,
+          "downtime_ticks": 52.8,
+          "tides": 1.8,
+          "rebuilds": 6.6,
+          "crashes": 4.8,
+          "mean_recovery_ticks": 8.0,
+          "state_lost_items": 660.0,
+          "final_corruption": 3.8,
+          "peak_corruption": 11.0,
+          "total_cost": 330.0,
+          "cost_breakdown": {
+            "rebuild": 330.0,
+            "carry": 0.0,
+            "persistence": 0.0,
+            "repair": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
